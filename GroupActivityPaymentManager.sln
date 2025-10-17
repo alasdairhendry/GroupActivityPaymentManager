@@ -2,6 +2,10 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApp", "WebApp\WebApp.csproj", "{9CE71077-CEDA-47B3-867E-54209C43F288}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Domain\Domain.csproj", "{DBB55D9E-B23D-49E7-90C6-3739ECD2ACA1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "Application\Application.csproj", "{6EF73B5E-F90B-45D0-91AD-AA32B25DBE07}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +16,13 @@ Global
 		{9CE71077-CEDA-47B3-867E-54209C43F288}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9CE71077-CEDA-47B3-867E-54209C43F288}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9CE71077-CEDA-47B3-867E-54209C43F288}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DBB55D9E-B23D-49E7-90C6-3739ECD2ACA1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DBB55D9E-B23D-49E7-90C6-3739ECD2ACA1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DBB55D9E-B23D-49E7-90C6-3739ECD2ACA1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DBB55D9E-B23D-49E7-90C6-3739ECD2ACA1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6EF73B5E-F90B-45D0-91AD-AA32B25DBE07}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6EF73B5E-F90B-45D0-91AD-AA32B25DBE07}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6EF73B5E-F90B-45D0-91AD-AA32B25DBE07}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6EF73B5E-F90B-45D0-91AD-AA32B25DBE07}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
