@@ -12,7 +12,11 @@ public class IndexModel : PageModel
         _logger = logger;
     }
 
-    public void OnGet()
+    public async Task<IActionResult> OnGet()
     {
+        if(User.Identity?.IsAuthenticated ?? false)
+            return Redirect("/Dashboard/Index");
+        
+        return Page();
     }
 }

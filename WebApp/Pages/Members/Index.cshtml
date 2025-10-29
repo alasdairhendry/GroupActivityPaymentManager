@@ -1,0 +1,120 @@
+@page "/Member/{memberId:guid}"
+@model global::Members.Index
+
+@{
+}
+
+<div class="d-flex justify-content-between align-content-center">
+    <div class="d-flex gap-2 align-items-end">
+        <h1 class="mb-0">@Model.Dto?.Name</h1>
+        <a asp-page="/Group/Index" asp-route-groupId="@Model.Dto?.GroupId">..Back to Group</a>
+    </div>
+    <div class="d-flex align-items-end">
+
+       
+    </div>
+</div>
+
+<div class="mt-2">
+    @if (Model.Balance >= 0)
+    {
+        <div class="fw-bold text-danger">
+            -@Model.Balance.ToString("C") in <span class="text-danger">Debit</span>
+        </div>
+    }
+    else
+    {
+        <div class="fw-bold text-success">
+            @((Model.Balance * -1).ToString("C")) in <span class="text-success">Credit</span>
+        </div>
+    }
+</div>
+
+<hr/>
+
+@* <div class="row"> *@
+@*     <div class="col-md"> *@
+@* *@
+@*         <div class="col-md"><h4>Details</h4></div> *@
+@* *@
+@*         <div class="">@Model.Dto?.StartDate.ToActivityNameFormat()</div> *@
+@*         <div class="">@Model.Dto?.Amount.ToString("C")</div> *@
+@*     </div> *@
+@* *@
+@*     <div class="col-md mt-md-0 mt-3"> *@
+@* *@
+@*         $1$ <div class=""> #1# *@
+@*         <div class="col-md"><h4>Members</h4></div> *@
+@*         $1$ </div> #1# *@
+@* *@
+@*         <table class="table table-striped w-100"> *@
+@*             <tbody> *@
+@*             @foreach (var item in Model.ActivityMembers) *@
+@*             { *@
+@*                 <tr> *@
+@*                     <td class="align-content-center"><a asp-page="/Activities/Index" asp-route-activityId="@item.Id">@item.Name</a></td> *@
+@*                     <td class="align-content-center text-end">@item.AmountDueDisplay</td> *@
+@*                     @if (item.AmountDue > 0) *@
+@*                     { *@
+@*                         <td class="text-end"> *@
+@*                             <a asp-page="/Members/AddTransaction" *@
+@*                                asp-route-memberId="@item.Id" *@
+@*                                asp-route-activityId="@Model.ActivityId" *@
+@*                                asp-route-dueId="@item.DueId" *@
+@*                                asp-route-redirectUrl="/Activities/@Model.ActivityId" *@
+@*                                class="btn btn-sm btn-outline-secondary">Record Payment</a> *@
+@*                         </td> *@
+@*                     } *@
+@*                     else *@
+@*                     { *@
+@*                         <td>Paid in full</td> *@
+@*                     } *@
+@*                 </tr> *@
+@*             } *@
+@* *@
+@*             </tbody> *@
+@*         </table> *@
+@* *@
+@*     </div> *@
+@* </div> *@
+@* *@
+@* <div class="row mt-4"> *@
+@*     <div class="col-md"> *@
+@* *@
+@*         <div class=""> *@
+@*             <div class="col-md"><h4>Lineup</h4></div> *@
+@*         </div> *@
+@* *@
+@*         <div class="d-flex flex-row justify-content-between gap-2"> *@
+@*             <form method="post" asp-page-handler="RemoveMember" class="pl-2 flex-grow-1"> *@
+@*                 <div class=""> *@
+@*                     <select multiple asp-items="Model.ActivityMembersSelectList" asp-for="@Model.MemberIdsToRemove" class="form-control" style="height:15rem"></select> *@
+@*                 </div> *@
+@*                 <input type="submit" value="Remove" class="w-100 mt-2"/> *@
+@*             </form> *@
+@*             <form method="post" asp-page-handler="AddMember" class="pr-2 flex-grow-1"> *@
+@*                 <div class=""> *@
+@*                     <select multiple asp-items="Model.NonActivityMembersSelectList" asp-for="@Model.MemberIdsToAdd" class="form-control" style="height:15rem"></select> *@
+@*                 </div> *@
+@*                 <input type="submit" value="Add" class="w-100 mt-2"/> *@
+@*             </form> *@
+@* *@
+@*         </div> *@
+@* *@
+@*         @foreach (var item in Model.NonActivityMembers) *@
+@*         { *@
+@*             <div class="d-flex justify-content-between pt-2"> *@
+@*                 <div class="flex-grow-1"> *@
+@*                     <a asp-page="/Activities/Index" asp-route-activityId="@item.Id">@item.Name</a> *@
+@*                 </div> *@
+@*                 $1$ <div class="flex-shrink-1 text-end">@item.AmountDueDisplay</div> #1# *@
+@*             </div> *@
+@*         } *@
+@* *@
+@*     </div> *@
+@* *@
+@*     <div class="col-md mt-md-3"> *@
+@* *@
+@*     </div> *@
+@* *@
+@* </div> *@

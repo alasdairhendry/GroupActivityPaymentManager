@@ -1,0 +1,38 @@
+@page
+@model WebApp.Pages.Account.Index
+
+@{
+}
+
+<a class="" asp-area="" asp-page="/Group/Create">Create Group</a>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>
+            Group Name
+        </th>
+        <th>
+            Members
+        </th>
+        <th>
+            Activities
+        </th>
+        <th>
+            Outstanding Dues
+        </th>
+        @* <th></th> *@
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Groups)
+    {
+        <tr>
+            <td><a asp-page="/Group/Index" asp-route-groupId="@item.Id">@item.GroupName</a></td>
+            <td>@item.MemberCount</td>
+            <td>@item.ActivityCount</td>
+            <td>@item.OutstandingDuesDisplay</td>
+        </tr>
+    }
+    </tbody>
+</table>

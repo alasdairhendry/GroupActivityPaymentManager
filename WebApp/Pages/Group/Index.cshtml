@@ -1,0 +1,104 @@
+@page "/Group/{groupId:guid}"
+@using System.Globalization
+@using Domain.Extensions
+@model WebApp.Pages.Group.Index
+
+@{
+}
+
+<div class="d-flex justify-content-between align-content-center">
+    <div class="d-flex gap-2 align-items-end">
+        <h1 class="mb-0">@Model.Dto?.GroupName</h1>
+        @* <a asp-page="/Group/Index" asp-route-groupId="@Model.Dto?.GroupId">..Back to Group</a> *@
+    </div>
+    <div class="d-flex align-items-end">
+        <form method="post">
+            <input type="submit" asp-page-handler="ArchiveActivity" class="btn btn-sm btn-outline-danger" value="Archive"/>
+        </form>
+    </div>
+</div>
+
+<hr/>
+
+<div class="row">
+    <div class="col-md">
+
+        <div class="row d-flex justify-content-between mb-3">
+            <div class="col"><h4 class="mb-0">Activities</h4></div>
+            <div class="col text-end align-content-end"><a asp-page="/Activities/Create" asp-route-groupId="@Model.GroupId">New Activity</a></div>
+        </div>
+
+        <table class="table table-striped w-100">
+            <tbody>
+            @foreach (var item in Model.Activities)
+            {
+                <tr>
+                    <td>
+                        <div class="flex-grow-1"><a asp-page="/Activities/Index" asp-route-activityId="@item.Id">@item.Name</a></div>
+                    </td>
+                    <td>
+                        <div class="flex-grow-1">@item.StartDate.ToActivityNameFormat()</div>
+                    </td>
+                    <td>
+                        <div class="flex-shrink-1 text-end">@item.AmountDueDisplay</div>
+                    </td>
+                </tr>
+                @* <div class="d-flex justify-content-between pt-2"> *@
+
+
+                // </div>
+            }
+            </tbody>
+        </table>
+
+
+        <div class="row d-flex justify-content-between pt-2">
+            @if (Model.HasMoreActivities)
+            {
+                <div class="flex-grow-1">
+                    <a asp-page="/Groups/Activities" asp-route-groupId="@Model.GroupId">View all...</a>
+                </div>
+            }
+            <div class="flex-shrink-1 text-end fw-bold">@($"{Model.Activities.Sum(x => x.AmountDue):C}")</div>
+        </div>
+    </div>
+
+    <div class="col-md">
+        <h4 class="mb-3">Members</h4>
+        <div class="mb-2">
+            @foreach (var item in Model.Members)
+            {
+                <div class="d-flex flex-row align-items-center justify-content-between">
+                    <div class="mb-2">
+                        <a asp-page="/Members/Index" asp-route-memberId="@item.Id">@item.Name</a>
+                    </div>
+                    <div class="mb-2">
+                        @item.AmountDueDisplay
+                    </div>
+                    @* <div> *@
+                    @*     <form method="post" asp-page-handler="DeleteMember"> *@
+                    @*         <div asp-validation-summary="ModelOnly" class="text-danger"></div> *@
+                    @*         <div class="form-group"> *@
+                    @*             <input type="hidden" asp-for="MemberIdToDelete" value="@item.Id" class="form-control"/> *@
+                    @*         </div> *@
+                    @*         <div class="form-group"> *@
+                    @*             <input type="submit" value="X" class="btn btn-sm btn-outline-danger"/> *@
+                    @*         </div> *@
+                    @*     </form> *@
+                    @* </div> *@
+                </div>
+            }
+        </div>
+
+        <form method="post" asp-page-handler="AddMember">
+            <span asp-validation-for="GroupMemberCreateDto.Name" class="text-danger"></span>
+            <div class="input-group mb-3">
+                <input asp-for="GroupMemberCreateDto.Name" placeholder="Member Name.." class="form-control"/>
+                <div class="input-group-append">
+                    <input type="submit" value="Add" class="btn btn-outline-secondary"/>
+                </div>
+            </div>
+        </form>
+
+    </div>
+</div>

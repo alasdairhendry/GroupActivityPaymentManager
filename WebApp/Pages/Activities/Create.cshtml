@@ -1,0 +1,50 @@
+@page "/Group/{groupId:guid}/CreateActivity"
+@using System.Globalization
+@using Domain.Enums
+@model WebApp.Pages.Activities.Create
+
+@{
+    ViewData["Title"] = "Create Activity";
+}
+
+<h1>Create Activity</h1>
+
+<hr/>
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-2">
+                <label class="form-label">Activity Type</label>
+                <select asp-items="Html.GetEnumSelectList<ActivityType>()" asp-for="ViewDto.ActivityType" class="form-control"></select>
+                <span asp-validation-for="ViewDto.ActivityType" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2 ">
+                <label class="form-label">Activity Name</label>
+                <input asp-for="ViewDto.Name" placeholder="Optional" class="form-control"/>
+                <span asp-validation-for="ViewDto.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2 ">
+                <label class="form-label">Date</label>
+                <input asp-for="ViewDto.StartDate" class="form-control"/>
+                <span asp-validation-for="ViewDto.StartDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Cost Per Member</label>
+                <div class="input-group mb-2">
+                    <label class="input-group-text">@CultureInfo.CurrentCulture.NumberFormat.CurrencySymbol</label>
+                    <input value="" asp-for="ViewDto.Amount" type="number" step="0.01" placeholder="0.00" class="form-control"/>
+                </div>
+                <span asp-validation-for="ViewDto.Amount" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <label class="form-label">Members</label>
+                <select multiple asp-items="Model.Members" asp-for="ViewDto.SelectedMemberIds" class="form-control"></select>
+                <span asp-validation-for="ViewDto.SelectedMemberIds" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-2">
+                <input type="submit" value="Create" class="btn btn-primary w-100"/>
+            </div>
+        </form>
+    </div>
+</div>
